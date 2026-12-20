@@ -24,3 +24,49 @@ Swap:          2.6Gi       679Mi       2.0Gi
 --- Docker Daemon Status ---
 active
 ## healthcheck.sh
+
+## Task 3 — Containerisation
+
+### Build & Run
+```bash
+docker build --build-arg BUILD_SHA=291ac42 -t devops-nginx:task3 app
+docker run -d --name devops-nginx-test -p 8080:8080 devops-nginx:task3
+```
+
+### Image Size
+```text
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+devops-nginx:task3   666fdd35cf64       73.7MB           21MB   U    
+```
+
+### curl /
+```text
+HTTP/1.1 500 Internal Server Error
+Server: nginx/1.27.5
+Date: Sun, 20 Dec 2026 23:14:46 GMT
+Content-Type: text/html
+Content-Length: 177
+Connection: close
+X-Build-Sha: 291ac42
+
+<html>
+<head><title>500 Internal Server Error</title></head>
+<body>
+<center><h1>500 Internal Server Error</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>
+```
+
+### curl /healthz
+```text
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Sun, 20 Dec 2026 23:14:46 GMT
+Content-Type: application/octet-stream
+Content-Length: 3
+Connection: keep-alive
+Content-Type: text/plain
+
+ok
+```
