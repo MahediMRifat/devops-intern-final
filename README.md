@@ -1,3 +1,5 @@
+[![CI](https://github.com/MahediMRifat/devops-intern-final/actions/workflows/ci.yml/badge.svg)](https://github.com/MahediMRifat/devops-intern-final/actions/workflows/ci.yml)
+
 # Task 2 Output
 ## sysinfo.sh
 === Host Environment ===
