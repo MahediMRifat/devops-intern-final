@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/mahedimrifat/devops-intern-final/actions/workflows/ci.yml/badge.svg)](https://github.com/mahedimrifat/devops-intern-final/actions/workflows/ci.yml)
 
-- **Author:** Mahedi M Rifat *(replace with your full display name if needed)*
+- **Author:** Mahedi M Rifat 
 - **Submission Date:** 2026-12-21
-- **Assigned By:** Friendy (DevOps Department)
+- **Assigned By:** Springer Capital
 
 ## Architecture Overview
 
