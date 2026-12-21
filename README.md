@@ -72,3 +72,92 @@ Content-Type: text/plain
 
 ok
 ```
+
+## Task 5 — Orchestration with Nomad
+
+Resource note: `cpu = 100` and `memory = 64` match the task specification. Note: Consul was not running on `127.0.0.1:8500` during local dev testing.
+
+### `nomad job validate`
+```text
+Job validation successful
+```
+
+### `nomad job plan`
+```text
+Job: "nginx-app"
+Task Group: "web" (1 ignore)
+  Task: "nginx"
+
+Scheduler dry-run:
+- All tasks successfully allocated.
+
+Job Modify Index: 11
+To submit the job with version verification run:
+
+nomad job run -check-index 11 -var="image_tag=5afbeb333c56fbe40cf828049325ebd783ee7f75" nomad/nginx-app.nomad.hcl
+
+When running the job with the check-index flag, the job will only be run if the
+job modify index given matches the server-side version. If the index has
+changed, another user has modified the job and the plan's results are
+potentially invalid.
+```
+
+### `nomad job run`
+```text
+
+
+==> View this job in the Web UI: http://127.0.0.1:4646/ui/jobs/nginx-app@default
+
+==> 2026-12-21T19:48:49+06:00: Monitoring evaluation "6ae14946"
+    2026-12-21T19:48:49+06:00: Evaluation triggered by job "nginx-app"
+    2026-12-21T19:48:49+06:00: Evaluation within deployment: "72d14be7"
+    2026-12-21T19:48:49+06:00: Evaluation status changed: "pending" -> "complete"
+==> 2026-12-21T19:48:49+06:00: Evaluation "6ae14946" finished with status "complete"
+==> 2026-12-21T19:48:49+06:00: Monitoring deployment "72d14be7"
+    
+2026-12-21T19:48:49+06:00
+ID          = 72d14be7
+Job ID      = nginx-app
+Job Version = 0
+Status      = successful
+Description = Deployment completed successfully
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       1        0          2026-12-21T19:53:13+06:00
+```
+
+### `nomad job status`
+```text
+ID            = nginx-app
+Name          = nginx-app
+Submit Date   = 2026-12-21T19:42:53+06:00
+Type          = service
+Priority      = 50
+Datacenters   = dc1
+Namespace     = default
+Node Pool     = default
+Status        = running
+Periodic      = false
+Parameterized = false
+
+Summary
+Task Group  Queued  Starting  Running  Failed  Complete  Lost  Unknown
+web         0       0         1        0       0         0     0
+
+Latest Deployment
+ID          = 72d14be7
+Status      = successful
+Description = Deployment completed successfully
+
+Deployed
+Task Group  Auto Revert  Desired  Placed  Healthy  Unhealthy  Progress Deadline
+web         true         1        1       1        0          2026-12-21T19:53:13+06:00
+
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created  Modified
+3fa2da53  10720a39  web         0        run      running  6m ago   5m39s ago
+
+
+==> View job details and metrics in the Web UI: http://127.0.0.1:4646/ui/jobs/nginx-app@default
+```
